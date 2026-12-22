@@ -181,10 +181,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .studio-area{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
 .studio-area .lw-row{margin-top:4px}
 .studio-area .lw-field input{background:#fff}
-.share-status{margin-top:12px;font-weight:800;font-size:.92rem;color:var(--accent)}
+.share-status{margin-top:12px;font-weight:800;font-size:.92rem;color:var(--accent);line-height:1.55}
 .share-status:empty{display:none}
-.direct-wa{display:inline-block;margin-top:10px;font-weight:800;font-size:.9rem;color:var(--muted)}
-.direct-wa:hover{color:var(--ink)}
+.share-status a{color:var(--accent);text-underline-offset:3px}
+.client-detail{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.client-detail .cust-label{margin-bottom:12px}
+.client-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.client-fields .field{margin-bottom:0}
+.client-fields input{background:#fff}
+@media(max-width:720px){.client-fields{grid-template-columns:1fr}}
+.wa-note strong{color:var(--ink)}
 
 /* kitchens */
 .kitchen-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -864,13 +870,29 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
           <textarea id="houseNote" placeholder="Write any other requirements — e.g. Vastu-based room layout, parking for 2 cars, budget range…"></textarea>
         </div>
         <div class="house-summary" id="houseSummary"></div>
+        <div class="client-detail">
+          <p class="cust-label">Your details — so we can contact you</p>
+          <div class="client-fields">
+            <div class="field">
+              <label for="houseClientName">Your name *</label>
+              <input id="houseClientName" type="text" autocomplete="name" placeholder="e.g. Harpreet Singh">
+            </div>
+            <div class="field">
+              <label for="houseClientPhone">Your WhatsApp number *</label>
+              <input id="houseClientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210">
+            </div>
+            <div class="field">
+              <label for="houseClientCity">City / Area</label>
+              <input id="houseClientCity" type="text" placeholder="e.g. Chheharta, Amritsar">
+            </div>
+          </div>
+        </div>
         <div class="house-actions">
-          <button class="btn btn-wa" id="houseWhatsApp" type="button" aria-label="Send house photo + selection on WhatsApp">Send Photo + Selection on WhatsApp</button>
-          <button class="btn btn-light" id="houseDownload" type="button">Download Demo Photo</button>
+          <button class="btn btn-wa" id="houseWhatsApp" type="button" aria-label="Send house selection directly on WhatsApp to Matharru Builders">Send Selection on WhatsApp →</button>
+          <button class="btn btn-light" id="houseDownload" type="button">Download Selection Photo</button>
         </div>
         <p class="share-status" id="houseShareStatus" aria-live="polite"></p>
-        <p class="cust-note">The selected design photo, your converted demo house photo and all your customization — <strong>everything in one photo, together with the text</strong> — will be sent on WhatsApp. On your phone, choose WhatsApp, then select the <strong>Matharru Builders (+91 73409 74701)</strong> chat.</p>
-        <a class="direct-wa" href="#" id="houseWhatsAppText">Send only the text directly on WhatsApp →</a>
+        <p class="cust-note wa-note"><strong>One tap, straight to us:</strong> WhatsApp opens directly in the <strong>Matharru Builders (+91 73409 74701)</strong> chat with your full house selection and your name, number and area written as text. Just press <strong>Send</strong> in WhatsApp — no choosing a contact, no share menu, on phone and laptop both.</p>
           </div>
         </div>
       </div>
@@ -1009,13 +1031,29 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
         </div>
         <div class="cust-footer">
           <ul class="cust-summary" id="custSummary"></ul>
-          <div class="cust-actions">
-            <button class="btn btn-wa" id="custWhatsApp" type="button" aria-label="Send kitchen photo + selection on WhatsApp">Send Photo + Selection on WhatsApp</button>
-            <button class="btn btn-light" id="custDownload" type="button">Download Preview Photo</button>
+          <div class="client-detail">
+          <p class="cust-label">Your details — so we can contact you</p>
+          <div class="client-fields">
+            <div class="field">
+              <label for="kitchenClientName">Your name *</label>
+              <input id="kitchenClientName" type="text" autocomplete="name" placeholder="e.g. Harpreet Singh">
+            </div>
+            <div class="field">
+              <label for="kitchenClientPhone">Your WhatsApp number *</label>
+              <input id="kitchenClientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210">
+            </div>
+            <div class="field">
+              <label for="kitchenClientCity">City / Area</label>
+              <input id="kitchenClientCity" type="text" placeholder="e.g. Chheharta, Amritsar">
+            </div>
+          </div>
+        </div>
+        <div class="cust-actions">
+            <button class="btn btn-wa" id="custWhatsApp" type="button" aria-label="Send kitchen selection directly on WhatsApp to Anvil and Oak by Matharru Builders">Send Selection on WhatsApp →</button>
+            <button class="btn btn-light" id="custDownload" type="button">Download Selection Photo</button>
           </div>
           <p class="share-status" id="kitchenShareStatus" aria-live="polite"></p>
-          <p class="cust-note">The selected kitchen photo, the colour demo and all your colours — <strong>everything in one photo, together with the text</strong> — will be sent on WhatsApp. On your phone, choose WhatsApp, then select the <strong>Anvil &amp; Oak / Matharru Builders (+91 73409 74701)</strong> chat.</p>
-          <a class="direct-wa" href="#" id="custWhatsAppText">Send only the text directly on WhatsApp →</a>
+          <p class="cust-note wa-note"><strong>One tap, straight to us:</strong> WhatsApp opens directly in the <strong>Anvil &amp; Oak / Matharru Builders (+91 73409 74701)</strong> chat with your full kitchen selection and your name, number and area written as text. Just press <strong>Send</strong> in WhatsApp — no choosing a contact, no share menu, on phone and laptop both.</p>
         </div>
       </div>
       <div class="sec-head reveal">
@@ -1201,12 +1239,29 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
           </div>
         </div>
         <div class="house-summary" id="interiorSummary"></div>
+        <div class="client-detail">
+          <p class="cust-label">Your details — so we can contact you</p>
+          <div class="client-fields">
+            <div class="field">
+              <label for="interiorClientName">Your name *</label>
+              <input id="interiorClientName" type="text" autocomplete="name" placeholder="e.g. Harpreet Singh">
+            </div>
+            <div class="field">
+              <label for="interiorClientPhone">Your WhatsApp number *</label>
+              <input id="interiorClientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210">
+            </div>
+            <div class="field">
+              <label for="interiorClientCity">City / Area</label>
+              <input id="interiorClientCity" type="text" placeholder="e.g. Chheharta, Amritsar">
+            </div>
+          </div>
+        </div>
         <div class="house-actions">
-          <button class="btn btn-wa" id="interiorWhatsApp" type="button" aria-label="Send interior photo + selection on WhatsApp">Send Photo + Selection on WhatsApp</button>
+          <button class="btn btn-wa" id="interiorWhatsApp" type="button" aria-label="Send interior selection directly on WhatsApp to Matharru Builders">Send Selection on WhatsApp →</button>
+          <button class="btn btn-light" id="interiorDownload" type="button">Download Selection Photo</button>
         </div>
         <p class="share-status" id="interiorShareStatus" aria-live="polite"></p>
-        <p class="cust-note">The interior photo and your full selection — <strong>in one photo, together with the text</strong> — will be sent on WhatsApp. On your phone, choose WhatsApp, then select the <strong>Matharru Builders (+91 73409 74701)</strong> chat.</p>
-        <a class="direct-wa" href="#" id="interiorWhatsAppText">Send only the text directly on WhatsApp →</a>
+        <p class="cust-note wa-note"><strong>One tap, straight to us:</strong> WhatsApp opens directly in the <strong>Matharru Builders (+91 73409 74701)</strong> chat with your full interior selection and your name, number and area written as text. Just press <strong>Send</strong> in WhatsApp — no choosing a contact, no share menu, on phone and laptop both.</p>
       </div>
       <div class="sub-divider reveal">
         <span class="eyebrow">Furniture Catalogue — Last in This Section</span>
@@ -1261,7 +1316,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
       <div class="sec-head reveal">
         <span class="eyebrow">Get in touch</span>
         <h2>Send your enquiry</h2>
-        <p>Fill this short form — it opens WhatsApp with your message ready to send to our team.</p>
+        <p>Fill this short form and tap Send — WhatsApp opens directly in our chat with your message ready. Just press send in WhatsApp.</p>
       </div>
       <div class="contact-grid">
         <form class="panel reveal" id="enquiryForm">
@@ -1284,6 +1339,10 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
           <div class="field">
             <label for="fName">Your name</label>
             <input id="fName" type="text" autocomplete="name" placeholder="e.g. Harpreet Singh">
+          </div>
+          <div class="field">
+            <label for="fPhone">Your WhatsApp number</label>
+            <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210">
           </div>
           <div class="field">
             <label for="fCity">City / Area</label>
@@ -1367,18 +1426,76 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
     if(e.target.tagName === 'A'){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
   });
 
-  // ---- Photo + text together on WhatsApp ----
-  // wa.me links can only carry text, never an image. So the customized photo
-  // (with every selection written on it) is shared as a file together with
-  // the text through the phone's share sheet — pick WhatsApp there and the
-  // photo + text go in one message. Where file sharing is unavailable
-  // (most desktops), the photo downloads automatically and WhatsApp opens
-  // with the text ready, so the photo just needs attaching in that chat.
-  function canShareFiles(){
-    try{
-      return !!(navigator.canShare && navigator.share &&
-        navigator.canShare({files:[new File(['x'], 'x.png', {type:'image/png'})]}));
-    }catch(e){ return false; }
+  // ---- WhatsApp: one tap, straight text to our number ----
+  // Every green button opens the Matharru Builders (+91 73409 74701)
+  // chat directly with the full selection + the customer's name,
+  // WhatsApp number and area written as text — phone and laptop both.
+  // No share sheet, no choosing a contact: the customer only presses
+  // WhatsApp's own Send button (no website can send on their behalf).
+  var WA_NUMBER = '917340974701';
+  function isMobileDevice(){
+    var ua = navigator.userAgent || '';
+    if(/Android|iPhone|iPad|iPod/i.test(ua)) return true;
+    // iPads reporting a desktop Mac user-agent still have touch + share.
+    return /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function openWhatsApp(text){
+    var encoded = encodeURIComponent(text || 'Hello, I would like to make an enquiry.');
+    if(isMobileDevice()){
+      var fallback = setTimeout(function(){
+        document.removeEventListener('visibilitychange', onVis);
+        if(!document.hidden) window.location.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encoded;
+      }, 1400);
+      function onVis(){
+        if(document.hidden){ clearTimeout(fallback); document.removeEventListener('visibilitychange', onVis); }
+      }
+      document.addEventListener('visibilitychange', onVis);
+      window.location.href = 'whatsapp://send?phone=' + WA_NUMBER + '&text=' + encoded;
+    } else {
+      window.open('https://web.whatsapp.com/send?phone=' + WA_NUMBER + '&text=' + encoded, '_blank');
+    }
+  }
+  // Static WhatsApp links (hero, furniture, contact card, floating button)
+  // use the same direct opener; their wa.me href stays as a no-JS fallback.
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var text = '';
+      try{ text = new URL(a.href).searchParams.get('text') || ''; }catch(err){}
+      openWhatsApp(text);
+    });
+  });
+  function sendTextOnly(statusEl, chatLabel, text){
+    statusEl.style.color = '';
+    statusEl.textContent = 'WhatsApp is opening directly in the ' + chatLabel +
+      ' chat with your selection and your details ready — just press send in WhatsApp.';
+    openWhatsApp(text);
+  }
+  // Adds the customer's own name / WhatsApp number / area to the message.
+  // Name and a 10-digit number are required, so every enquiry that
+  // reaches us carries the customer's contact detail with the selection.
+  function withClientDetails(statusEl, prefix, lines){
+    var nameEl = document.getElementById(prefix + 'ClientName');
+    var phoneEl = document.getElementById(prefix + 'ClientPhone');
+    var cityEl = document.getElementById(prefix + 'ClientCity');
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    var city = cityEl.value.trim();
+    statusEl.style.color = '#b3261e';
+    if(!name){
+      statusEl.textContent = 'Please write your name above, then tap Send Selection on WhatsApp.';
+      nameEl.focus();
+      return null;
+    }
+    if(phone.replace(/\D/g, '').length < 10){
+      statusEl.textContent = 'Please write your 10-digit WhatsApp number above, then tap Send Selection on WhatsApp.';
+      phoneEl.focus();
+      return null;
+    }
+    var out = lines.slice();
+    out.push('', '— My details —', 'My name: ' + name, 'My WhatsApp number: ' + phone);
+    if(city) out.push('My city/area: ' + city);
+    return out.join('\n');
   }
   function downloadBlob(blob, filename){
     var a = document.createElement('a');
@@ -1386,29 +1503,6 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
     a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-  }
-  function sharePhotoWithText(blob, filename, text, title, statusEl){
-    var file = null;
-    try{ file = new File([blob], filename, {type:'image/png'}); }catch(e){}
-    if(file && navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      if(statusEl) statusEl.textContent = 'Choose WhatsApp, then select the Matharru Builders (+91 73409 74701) chat — the photo and text will go together.';
-      return navigator.share({files:[file], text:text, title:title}).then(function(){
-        if(statusEl) statusEl.textContent = '✓ Photo + selection sent. Thank you!';
-      }).catch(function(err){
-        if(err && err.name === 'AbortError'){
-          if(statusEl) statusEl.textContent = '';
-          return;
-        }
-        fallbackPhotoWhatsApp(blob, filename, text, statusEl);
-      });
-    }
-    fallbackPhotoWhatsApp(blob, filename, text, statusEl);
-    return Promise.resolve();
-  }
-  function fallbackPhotoWhatsApp(blob, filename, text, statusEl){
-    downloadBlob(blob, filename);
-    if(statusEl) statusEl.textContent = 'The photo has been downloaded. WhatsApp is opening — attach that photo in the chat and send it; the text will already be written for you.';
-    window.open('https://wa.me/917340974701?text=' + encodeURIComponent(text + '\nI am attaching my customized photo with this message.'), '_blank');
   }
   function loadImage(src){
     return new Promise(function(resolve, reject){
@@ -1939,7 +2033,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   function houseMessageLines(){
     var lines = [
       'Hello, I want to build a house with Matharru Builders.',
-      'I have selected this house design on the website — I am sending it with the photo:',
+      'I have selected this house design on the website:',
       'House type: ' + houseType,
       'Work type: ' + workName() + ' (' + workRateText() + ')',
       'Converted demo: ' + houseChoice.floors + ', ' + houseChoice.bedrooms + ', ' + houseChoice.roof + ', ' + houseChoice.glass,
@@ -1962,8 +2056,8 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
     lines.push('Please share the plan and estimate for this design.');
     return lines;
   }
-  // Pre-build the photo after every change so the share sheet opens
-  // instantly on tap (phones require the tap to still count as a gesture).
+  // Pre-build the selection photo after every change so the Download
+  // Selection Photo button responds instantly.
   var housePhotoBlob = null, housePhotoTimer = null;
   function buildHousePhoto(){
     var detail = [
@@ -1991,8 +2085,8 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
     });
   }
   function scheduleHousePhoto(){
+    // Pre-build so the photo is ready the moment Download is tapped.
     housePhotoBlob = null;
-    if(!canShareFiles()) return;
     clearTimeout(housePhotoTimer);
     housePhotoTimer = setTimeout(function(){
       buildHousePhoto().then(function(blob){ housePhotoBlob = blob; }).catch(function(){});
@@ -2000,21 +2094,9 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   }
   document.getElementById('houseNote').addEventListener('input', scheduleHousePhoto);
   document.getElementById('houseWhatsApp').addEventListener('click', function(){
-    var status = document.getElementById('houseShareStatus');
-    var text = houseMessageLines().join('\n');
-    var send = function(blob){
-      sharePhotoWithText(blob, 'matharru-house-selection.png', text, houseType + ' — Matharru Builders', status);
-    };
-    if(housePhotoBlob){ send(housePhotoBlob); return; }
-    status.textContent = 'Preparing your photo…';
-    buildHousePhoto().then(send).catch(function(){
-      status.textContent = '';
-      window.open('https://wa.me/917340974701?text=' + encodeURIComponent(text), '_blank');
-    });
-  });
-  document.getElementById('houseWhatsAppText').addEventListener('click', function(e){
-    e.preventDefault();
-    window.open('https://wa.me/917340974701?text=' + encodeURIComponent(houseMessageLines().join('\n')), '_blank');
+    var statusEl = document.getElementById('houseShareStatus');
+    var text = withClientDetails(statusEl, 'house', houseMessageLines());
+    if(text) sendTextOnly(statusEl, 'Matharru Builders (+91 73409 74701)', text);
   });
   document.getElementById('houseDownload').addEventListener('click', function(){
     var done = function(blob){ downloadBlob(blob, 'matharru-house-selection.png'); };
@@ -2167,7 +2249,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   function interiorMessageLines(){
     return [
       'Hello, I want to get my interior done by Matharru Builders.',
-      'I have selected these interior options on the website \u2014 I am sending them with the photo:',
+      'I have selected these interior options on the website:',
       'Style: ' + intChoice.style,
       'Rooms: ' + (intRooms.join(', ') || '-'),
       'Colour palette: ' + intChoice.palette,
@@ -2196,7 +2278,6 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   }
   function scheduleInteriorPhoto(){
     interiorPhotoBlob = null;
-    if(!canShareFiles()) return;
     clearTimeout(interiorPhotoTimer);
     interiorPhotoTimer = setTimeout(function(){
       buildInteriorPhoto().then(function(blob){ interiorPhotoBlob = blob; }).catch(function(){});
@@ -2204,22 +2285,14 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   }
   var intBtn = document.getElementById('interiorWhatsApp');
   if(intBtn) intBtn.addEventListener('click', function(){
-    var status = document.getElementById('interiorShareStatus');
-    var text = interiorMessageLines().join('\n');
-    var send = function(blob){
-      sharePhotoWithText(blob, 'matharru-interior-selection.png', text, 'Interior selection \u2014 Matharru Builders', status);
-    };
-    if(interiorPhotoBlob){ send(interiorPhotoBlob); return; }
-    status.textContent = 'Preparing your photo\u2026';
-    buildInteriorPhoto().then(send).catch(function(){
-      status.textContent = '';
-      window.open('https://wa.me/917340974701?text=' + encodeURIComponent(text), '_blank');
-    });
+    var statusEl = document.getElementById('interiorShareStatus');
+    var text = withClientDetails(statusEl, 'interior', interiorMessageLines());
+    if(text) sendTextOnly(statusEl, 'Matharru Builders (+91 73409 74701)', text);
   });
-  var intTextBtn = document.getElementById('interiorWhatsAppText');
-  if(intTextBtn) intTextBtn.addEventListener('click', function(e){
-    e.preventDefault();
-    window.open('https://wa.me/917340974701?text=' + encodeURIComponent(interiorMessageLines().join('\n')), '_blank');
+  document.getElementById('interiorDownload').addEventListener('click', function(){
+    var done = function(blob){ downloadBlob(blob, 'matharru-interior-selection.png'); };
+    if(interiorPhotoBlob){ done(interiorPhotoBlob); return; }
+    buildInteriorPhoto().then(done).catch(function(){});
   });
 
   // Kitchen colour customizer
@@ -2421,7 +2494,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   function kitchenMessageLines(){
     var lines = [
       'Hello, I would like to enquire about an Anvil & Oak by Matharru Builders kitchen.',
-      'I have selected this kitchen design and colours on the website \u2014 I am sending them with the photo:',
+      'I have selected this kitchen design and colours on the website:',
       'Kitchen design: ' + kitchenDesign,
       'Material: ' + kitchenChoice.material,
       'Layout: ' + kitchenChoice.layout
@@ -2456,28 +2529,15 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
   }
   function scheduleKitchenPhoto(){
     kitchenPhotoBlob = null;
-    if(!canShareFiles()) return;
     clearTimeout(kitchenPhotoTimer);
     kitchenPhotoTimer = setTimeout(function(){
       buildKitchenPhoto().then(function(blob){ kitchenPhotoBlob = blob; }).catch(function(){});
     }, 700);
   }
   document.getElementById('custWhatsApp').addEventListener('click', function(){
-    var status = document.getElementById('kitchenShareStatus');
-    var text = kitchenMessageLines().join('\n');
-    var send = function(blob){
-      sharePhotoWithText(blob, 'anvil-oak-kitchen-selection.png', text, kitchenDesign + ' \u2014 Anvil & Oak by Matharru Builders', status);
-    };
-    if(kitchenPhotoBlob){ send(kitchenPhotoBlob); return; }
-    status.textContent = 'Preparing your photo\u2026';
-    buildKitchenPhoto().then(send).catch(function(){
-      status.textContent = '';
-      window.open('https://wa.me/917340974701?text=' + encodeURIComponent(text), '_blank');
-    });
-  });
-  document.getElementById('custWhatsAppText').addEventListener('click', function(e){
-    e.preventDefault();
-    window.open('https://wa.me/917340974701?text=' + encodeURIComponent(kitchenMessageLines().join('\n')), '_blank');
+    var statusEl = document.getElementById('kitchenShareStatus');
+    var text = withClientDetails(statusEl, 'kitchen', kitchenMessageLines());
+    if(text) sendTextOnly(statusEl, 'Anvil & Oak / Matharru Builders (+91 73409 74701)', text);
   });
   document.getElementById('custDownload').addEventListener('click', function(){
     var done = function(blob){ downloadBlob(blob, 'anvil-oak-kitchen-selection.png'); };
@@ -2490,13 +2550,15 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 calc
     e.preventDefault();
     var service = document.getElementById('fService').value;
     var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
     var city = document.getElementById('fCity').value.trim();
     var msg = document.getElementById('fMsg').value.trim();
     var lines = ['Hello, this is an enquiry from the website.', 'Service: ' + service];
     if(name) lines.push('Name: ' + name);
+    if(phone) lines.push('My WhatsApp number: ' + phone);
     if(city) lines.push('City/Area: ' + city);
     if(msg) lines.push('Requirement: ' + msg);
-    window.open('https://wa.me/917340974701?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    openWhatsApp(lines.join('\n'));
   });
 
   // Reveal on scroll
